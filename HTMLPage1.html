@@ -1,0 +1,357 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قائمة مهامي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #1e2430;
+            display: flex;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+            .header h1 {
+                margin: 0 0 6px;
+                font-size: 1.8rem;
+                color: #111827;
+            }
+
+            .header p {
+                margin: 0;
+                color: #6b7280;
+                font-size: 0.95rem;
+            }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+            .input-group input {
+                flex: 1;
+                padding: 12px 14px;
+                border: 1.5px solid #d1d5db;
+                border-radius: 10px;
+                font-size: 1rem;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+                .input-group input:focus {
+                    border-color: #4f46e5;
+                }
+
+        .btn-add {
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+            .btn-add:hover {
+                background: #4338ca;
+            }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 10px;
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .filter-btn.active {
+                background: #ffffff;
+                color: #4f46e5;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            }
+
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #fafafa;
+            transition: background 0.2s;
+        }
+
+            .todo-item:hover {
+                background: #f3f4f6;
+            }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            word-break: break-word;
+        }
+
+            .todo-left input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                accent-color: #4f46e5;
+                cursor: pointer;
+            }
+
+        .todo-text.completed {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .btn-delete:hover {
+                background: #fecaca;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 12px;
+            color: #6b7280;
+            font-size: 0.95rem;
+            border: 1.5px dashed #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .btn-clear-completed {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .btn-clear-completed:hover {
+                background: #f9fafb;
+                border-color: #9ca3af;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <h1>قائمة مهامي</h1>
+            <p>كن منظماً ومنتجاً</p>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="ما المهمة التي تريد إنجازها ؟" />
+            <button type="button" class="btn-add" id="addBtn">إضافة</button>
+        </div>
+
+        <div class="filters">
+            <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+            <button type="button" class="filter-btn" data-filter="active">النشطة</button>
+            <button type="button" class="filter-btn" data-filter="completed">المكتملة</button>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="empty-state" id="emptyState">لا توجد مهام بعد. أضف مهمة من الأعلى</div>
+
+        <div class="footer-bar">
+            <div>المهام المتبقية: <strong id="remainingCount">0</strong></div>
+            <button type="button" class="btn-clear-completed" id="clearCompletedBtn">حذف المكتملة</button>
+        </div>
+    </div>
+
+    <script>
+    const todoInput = document.getElementById("todoInput");
+    const addBtn = document.getElementById("addBtn");
+    const todoList = document.getElementById("todoList");
+    const emptyState = document.getElementById("emptyState");
+    const remainingCount = document.getElementById("remainingCount");
+    const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    let tasks = [];
+    let currentFilter = "all";
+
+    function addTask() {
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      tasks.push({
+        id: Date.now(),
+        text: text,
+        completed: false
+      });
+
+      todoInput.value = "";
+      todoInput.focus();
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      );
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter((task) => task.id !== id);
+      renderTasks();
+    }
+
+    function clearCompletedTasks() {
+      tasks = tasks.filter((task) => !task.completed);
+      renderTasks();
+    }
+
+    function getFilteredTasks() {
+      if (currentFilter === "active") {
+        return tasks.filter((task) => !task.completed);
+      }
+      if (currentFilter === "completed") {
+        return tasks.filter((task) => task.completed);
+      }
+      return tasks;
+    }
+
+    function renderTasks() {
+      const filtered = getFilteredTasks();
+      todoList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.style.display = "block";
+      } else {
+        emptyState.style.display = "none";
+      }
+
+      filtered.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = "todo-item";
+
+        const leftDiv = document.createElement("div");
+        leftDiv.className = "todo-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.addEventListener("change", () => toggleTask(task.id));
+
+        const span = document.createElement("span");
+        span.className = "todo-text" + (task.completed ? " completed" : "");
+        span.textContent = task.text;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-delete";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", () => deleteTask(task.id));
+
+        leftDiv.appendChild(checkbox);
+        leftDiv.appendChild(span);
+        li.appendChild(leftDiv);
+        li.appendChild(delBtn);
+        todoList.appendChild(li);
+      });
+
+      const activeCount = tasks.filter((task) => !task.completed).length;
+      remainingCount.textContent = activeCount;
+    }
+
+    addBtn.addEventListener("click", addTask);
+
+    todoInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+
+    clearCompletedBtn.addEventListener("click", clearCompletedTasks);
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+      });
+    });
+
+    renderTasks();
+    </script>
+</body>
+</html>
+
